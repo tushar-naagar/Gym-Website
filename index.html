@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFit Gym</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #111;
+            color: white;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        header h2 {
+            color: #facc15;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        section {
+            padding: 90px 50px;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48") center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            color: #facc15;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin: 20px 0;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: #facc15;
+            color: black;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #eab308;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: #facc15;
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1f1f1f;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: #292929;
+        }
+
+        .card h3 {
+            color: #facc15;
+            margin-bottom: 15px;
+        }
+
+        .plan {
+            border: 2px solid #facc15;
+        }
+
+        .price {
+            font-size: 30px;
+            margin: 15px 0;
+            color: #facc15;
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+        }
+
+        @media(max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>PowerFit Gym</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#facilities">Facilities</a>
+            <a href="#services">Services</a>
+            <a href="#plans">Plans</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Build Your Body Strong</h1>
+        <p>Join PowerFit Gym and start your fitness journey with modern equipment, expert trainers and flexible
+            membership plans.</p>
+        <button class="btn" onclick="joinNow()">Join Now</button>
+    </section>
+
+    <section id="facilities">
+        <h2 class="section-title">Our Facilities</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Modern Equipment</h3>
+                <p>Advanced machines and free weights for strength training.</p>
+            </div>
+            <div class="card">
+                <h3>Cardio Zone</h3>
+                <p>Treadmills, cycles and cross trainers for fitness workouts.</p>
+            </div>
+            <div class="card">
+                <h3>Locker Room</h3>
+                <p>Clean and secure locker facilities for all members.</p>
+            </div>
+            <div class="card">
+                <h3>Steam & Shower</h3>
+                <p>Relax after workout with hygienic shower facilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Personal Training</h3>
+                <p>Get one-to-one guidance from certified gym trainers.</p>
+            </div>
+            <div class="card">
+                <h3>Weight Gain Program</h3>
+                <p>Special workout and diet support for healthy bulking.</p>
+            </div>
+            <div class="card">
+                <h3>Weight Loss Program</h3>
+                <p>Fat loss training plans with cardio and strength workouts.</p>
+            </div>
+            <div class="card">
+                <h3>Diet Guidance</h3>
+                <p>Simple nutrition plans according to your fitness goal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans">
+        <h2 class="section-title">Membership Plans</h2>
+        <div class="cards">
+            <div class="card plan">
+                <h3>Basic</h3>
+                <p class="price">₹999/month</p>
+                <p>Gym Access</p>
+                <p>Locker Facility</p>
+                <p>Basic Workout Plan</p>
+            </div>
+
+            <div class="card plan">
+                <h3>Standard</h3>
+                <p class="price">₹1499/month</p>
+                <p>Gym Access</p>
+                <p>Cardio + Strength</p>
+                <p>Trainer Support</p>
+            </div>
+
+            <div class="card plan">
+                <h3>Premium</h3>
+                <p class="price">₹2499/month</p>
+                <p>Personal Trainer</p>
+                <p>Diet Plan</p>
+                <p>Steam & Shower</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="Enter your name" required>
+            <input type="email" placeholder="Enter your email" required>
+            <input type="tel" placeholder="Enter your phone number" required>
+            <textarea rows="5" placeholder="Your message"></textarea>
+            <button class="btn" type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 PowerFit Gym | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function joinNow() {
+            document.getElementById("plans").scrollIntoView();
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert("Thank you! We will contact you soon.");
+        }
+    </script>
+
+</body>
+
+</html>
